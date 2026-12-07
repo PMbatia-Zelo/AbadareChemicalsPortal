@@ -493,3 +493,10 @@ out/
 Abadare-Recon-Portal-0.9.0-src/
 *.zip
 build-log.txt
+# Local development database and check reports
+*.db
+*.db-shm
+*.db-wal
+local-check.txt
+portal-check.txt
+server-check.txt

@@ -13,7 +13,9 @@ Install-WindowsFeature -Name Web-Server, Web-Static-Content, Web-Default-Doc, We
 Write-Host '2/4 .NET 10 Hosting Bundle (runtime + IIS module)...' -ForegroundColor Cyan
 # Skip when the server already has it: installing restarts IIS, which interrupts every other site on the server.
 $ancm = Test-Path "$env:windir\System32\inetsrv\aspnetcorev2.dll"
-$rt10 = (& dotnet --list-runtimes 2>$null) -match '^Microsoft\.AspNetCore\.App 10\.'
+# On a new server dotnet is not installed (or not yet on PATH in this window): look for it by full path.
+$dotnet = Join-Path $env:ProgramFiles 'dotnet\dotnet.exe'
+$rt10 = if (Test-Path $dotnet) { (& $dotnet --list-runtimes 2>$null) -match '^Microsoft\.AspNetCore\.App 10\.' } else { $null }
 if ($ancm -and $rt10) {
     Write-Host '    Already installed, skipping (no IIS restart).'
 } else {
@@ -36,10 +38,11 @@ if (-not (Get-Module -ListAvailable -Name SqlServer)) {
 
 Write-Host '4/4 Creating folders under C:\AbadareRecon...' -ForegroundColor Cyan
 # Everything lives on C:.
-foreach ($d in 'site', 'site-test', 'releases', 'incoming', 'keys', 'logs', 'backups') {
+foreach ($d in 'site', 'site-test', 'releases', 'incoming', 'keys', 'keys-test', 'logs', 'backups') {
     New-Item -ItemType Directory -Force -Path "C:\AbadareRecon\$d" | Out-Null
 }
 
 Write-Host ''
 Write-Host 'Done. Next: install SQL Server 2025 Express if the server has none (see the guide), then run 02-create-site.ps1.' -ForegroundColor Green
-dotnet --list-runtimes | Select-String 'AspNetCore'
+if (Test-Path $dotnet) { & $dotnet --list-runtimes | Select-String 'AspNetCore' } else { Write-Warning ".NET was not found at $dotnet after the install. Restart the server and run this script again." }
+Write-Host 'Open a NEW PowerShell window before the next scripts, so it picks up dotnet on the PATH.' -ForegroundColor Yellow

@@ -2,6 +2,13 @@
 
 Product developed by Zelo AI · © 2026 Zelo Technologies. Versions follow `docs/VERSIONING.md`.
 
+## 0.9.1 — 7 Dec 2026 (first server deployment)
+- **Fix:** the InitialCreate migration had been generated for SQLite (the dev database) and failed on SQL Server
+  ("Database setup failed" on the first deploy). A design-time factory now makes `dotnet ef` always generate
+  SQL Server migrations; the migration was regenerated. `build-check.ps1` refuses a SQLite migration.
+- Server scripts: `01-install-prerequisites.ps1` finds dotnet on a new server; `04-check-portal.ps1` (portal and
+  bootstrap check); `run-local.ps1` (run and check on the dev PC); local databases and check reports are git-ignored.
+
 ## 0.9.0 — 7 Dec 2026 (first test build, not deployed)
 Forked from the Demka Reconciliation Portal 1.9.x (scrum 7 Dec 2026: separate repo, own version line). Demka-only code
 removed: OfBiz route statements, Fresh Milk Sales, supervisor/CFO review and master-change approvals, trip analysis,

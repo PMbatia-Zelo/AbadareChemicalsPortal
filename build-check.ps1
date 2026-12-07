@@ -27,5 +27,14 @@ if ($b -eq 0) {
         Step 'migration InitialCreate' { dotnet ef migrations add InitialCreate -p src/Abadare.Recon.Web -o Data/Migrations } | Out-Null
         Step 'build after migration' { dotnet build Abadare.Recon.slnx --nologo -v q -clp:NoSummary } | Out-Null
     }
+    # The server runs SQL Server: a migration generated for SQLite (the dev database) breaks the deployment.
+    $sqlite = Select-String -Path 'src\Abadare.Recon.Web\Data\Migrations\*.cs' -Pattern 'Sqlite:Autoincrement' -List -ErrorAction SilentlyContinue
+    if ($sqlite) {
+        "`n== migration check`nFAILED: migrations generated for SQLite: $($sqlite.Filename -join ', '). Delete src\Abadare.Recon.Web\Data\Migrations and run this script again." | Out-File $log -Append -Encoding utf8
+        Write-Host "== migration check`n   FAILED: SQLite migration found. Delete src\Abadare.Recon.Web\Data\Migrations and run again." -ForegroundColor Red
+    } elseif (Test-Path 'src\Abadare.Recon.Web\Data\Migrations') {
+        "`n== migration check`nok: SQL Server migrations" | Out-File $log -Append -Encoding utf8
+        Write-Host '== migration check' -ForegroundColor Cyan; Write-Host '   ok (SQL Server)' -ForegroundColor Green
+    }
 }
 Write-Host "Done. Results in $log" -ForegroundColor Cyan

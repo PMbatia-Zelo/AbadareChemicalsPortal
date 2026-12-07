@@ -16,6 +16,15 @@ Current release: see `Directory.Build.props` and `CHANGELOG.md`.
 | `deploy/` | `build-release.ps1` (PC) and `server/` scripts (Windows VPS: IIS + SQL Server Express) |
 | `docs/` | `VERSIONING.md`, `GO-LIVE.md` |
 
+## Run it on this PC (quick)
+```powershell
+cd C:\dev\Abadare-Recon-Portal
+powershell -ExecutionPolicy Bypass -File .\run-local.ps1          # asks for the bootstrap phone and PIN the first time
+powershell -ExecutionPolicy Bypass -File .\run-local.ps1 -Reset   # fresh local database
+```
+Starts the portal at http://localhost:5181 in its own window, checks it, signs in once with the bootstrap admin and
+writes `local-check.txt`.
+
 ## First time on the development PC
 ```powershell
 cd C:\dev\Abadare-Recon-Portal

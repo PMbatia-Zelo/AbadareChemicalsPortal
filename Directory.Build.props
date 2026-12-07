@@ -8,7 +8,7 @@
     already released from another commit.
   -->
   <PropertyGroup>
-    <VersionPrefix>0.9.0</VersionPrefix>
+    <VersionPrefix>0.9.1</VersionPrefix>
     <Product>Abadare Recon Portal</Product>
     <Company>Zelo Technologies</Company>
     <Copyright>Copyright © 2026 Zelo Technologies</Copyright>
