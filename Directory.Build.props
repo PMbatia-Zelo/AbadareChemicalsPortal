@@ -1,0 +1,19 @@
+<Project>
+  <!--
+    Abadare Recon Portal product version. This is the ONLY place the version is set (see docs/VERSIONING.md).
+      MAJOR.MINOR = the roadmap release (1.0 = first live release: receipts, cheques, petty cash, supplier payments)
+      PATCH       = fixes to that release (1.0.1, 1.0.2 ...)
+      0.9.x       = test builds before 1.0.0 goes live.
+    build-release.ps1 adds the git commit and build time, tags the commit v<version>, and refuses to reuse a version
+    already released from another commit.
+  -->
+  <PropertyGroup>
+    <VersionPrefix>0.9.0</VersionPrefix>
+    <Product>Abadare Recon Portal</Product>
+    <Company>Zelo Technologies</Company>
+    <Copyright>Copyright © 2026 Zelo Technologies</Copyright>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BuildDate)' != ''">
+    <AssemblyMetadata Include="BuildDate" Value="$(BuildDate)" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Abadare.Recon.Core/Abadare.Recon.Core.csproj" />
+    <Project Path="src/Abadare.Recon.Web/Abadare.Recon.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Abadare.Recon.Tests/Abadare.Recon.Tests.csproj" />
+  </Folder>
+</Solution>
