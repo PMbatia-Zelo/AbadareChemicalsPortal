@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
   One-time server preparation: IIS, the .NET 10 Hosting Bundle, PowerShell SQL tools and the portal folders.
-  Run in PowerShell as Administrator on the Azure VM. Safe to run again.
+  Run in PowerShell as Administrator on the server (Contabo VPS). Safe to run again.
 #>
 #Requires -RunAsAdministrator
 $ErrorActionPreference = 'Stop'
@@ -35,7 +35,7 @@ if (-not (Get-Module -ListAvailable -Name SqlServer)) {
 }
 
 Write-Host '4/4 Creating folders under C:\AbadareRecon...' -ForegroundColor Cyan
-# Everything lives on C: — on Azure VMs D: is a temporary disk that can be wiped.
+# Everything lives on C:.
 foreach ($d in 'site', 'site-test', 'releases', 'incoming', 'keys', 'logs', 'backups') {
     New-Item -ItemType Directory -Force -Path "C:\AbadareRecon\$d" | Out-Null
 }

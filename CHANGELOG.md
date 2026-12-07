@@ -27,5 +27,7 @@ New for Abadare:
   with denominations and the difference posted; exports to General / Cash Receipt Journal; low-balance reminder.
 - **Bank reconciliation report** per account and period: allocated by kind, not allocated, not exported, by day,
   cheques held and deposits in transit.
+- **Branding:** Abadare Chemicals logo on the sign-in page and menu, emblem as the browser icon, Abadare navy/green colours.
+- **Server:** `deploy/server/00-verify-server.ps1` read-only server check (Contabo VPS); dotnet-ef tool 10.0.15.
 - **Settings:** company name, journal templates, default batch, petty cash account (G/L or bank), float, count
   difference account, dimensions, post-dated cheque reminder days.

@@ -1,0 +1,64 @@
+﻿Abadare Recon Portal - server check
+Server VMI3823663, run 2026-12-07 12:28 by VMI3823663\Administrator (admin: True)
+Host names: live '', test ''
+Summary: PASS 10, INFO 9, WARN 5, TODO 21
+
+== 1. Windows server
+[PASS] Running as Administrator
+[INFO] OS - Microsoft Windows Server 2025 Datacenter build 26100, 8 GB RAM, 4 logical CPUs
+[PASS] Windows Server edition - Microsoft Windows Server 2025 Datacenter
+[INFO] Computer name - VMI3823663
+[WARN] Time zone (Nairobi, for the 01:30 backup and reminders) - W. Europe Standard Time 01:00:00
+[INFO] Uptime - 0.1 days
+[PASS] Disk C: free - 75.6 of 99.7 GB
+[INFO] Server IPv4 addresses - 77.216.213.142 (Ethernet 2)
+[INFO] Public IP / outbound HTTPS - 77.216.213.142
+[WARN] Latest Windows update - KB5043113 installed 06 Sep 2024 (822 days ago)
+[WARN] No reboot pending - restart the server before installing
+[PASS] Microsoft Defender real-time protection - signatures 12/05/2023 23:12:39
+
+== 2. Remote access and firewall
+[PASS] Windows Firewall on (Domain)
+[PASS] Windows Firewall on (Private)
+[PASS] Windows Firewall on (Public)
+[INFO] RDP port - 3389
+[PASS] RDP requires Network Level Authentication
+[WARN] RDP limited to known IP addresses - RDP is open to the whole internet: restrict the Remote Desktop rules to Zelo/Abadare IPs (or use the Contabo firewall)
+[INFO] Built-in Administrator account - enabled=True, password last set 12/07/2026 09:15:00
+[WARN] Account lockout after failed sign-ins - threshold Never
+[TODO] Firewall allows port 80 (02-create-site.ps1)
+[TODO] Firewall allows port 443 (02-create-site.ps1)
+[PASS] SQL Server port 1433 closed to the internet
+[INFO] Ports listening on all addresses - 135, 445, 3389, 5985, 5986, 47001, 49664, 49665, 49666, 49668, 49669, 49671, 49673
+
+== 3. Prerequisites (01-install-prerequisites.ps1)
+[TODO] IIS installed
+[TODO] ASP.NET Core IIS module (Hosting Bundle)
+[TODO] .NET 10 ASP.NET Core runtime
+[TODO] SQL Server Express (SQLEXPRESS) service running - not installed: install SQL Server 2025 Express (Basic)
+[TODO] SqlServer PowerShell module
+[TODO] Folder C:\AbadareRecon\site
+[TODO] Folder C:\AbadareRecon\site-test
+[TODO] Folder C:\AbadareRecon\releases
+[TODO] Folder C:\AbadareRecon\incoming
+[TODO] Folder C:\AbadareRecon\keys
+[TODO] Folder C:\AbadareRecon\keys-test
+[TODO] Folder C:\AbadareRecon\logs
+[TODO] Folder C:\AbadareRecon\backups
+[PASS] Server kit in C:\AbadareRecon\deploy\server
+
+== 4. IIS sites and settings
+[TODO] [live] IIS site - IIS not installed yet
+[TODO] [test] IIS site - IIS not installed yet
+
+== 5. SQL Server databases and logins
+[TODO] SQL checks - SQL Server Express or the SqlServer module is not installed yet
+
+== 6. Backups
+[TODO] Nightly backup task (AbadareRecon) - 03-schedule-backup.ps1
+[TODO] Backup files on the server
+
+== 7. DNS, HTTPS and site health
+[INFO] Host names - not given: re-run with -HostName recon.<domain> -TestHostName test-recon.<domain> to check DNS, HTTPS and the sites
+[TODO] Certificate auto-renewal task (win-acme)
+

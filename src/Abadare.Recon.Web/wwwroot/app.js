@@ -103,7 +103,7 @@ function shell(view, body) {
   const on = k => view === k || (k === 'days' && view === 'day');
   const n = S.notes?.items?.length || 0;
   return `<div class="app"><nav class="nav noprint" aria-label="Main">
-    <div class="brand"><img src="logo.svg" alt=""><div><b>Recon Portal</b><span class="small">${esc(S.lk?.settings?.companyName || 'Abadare Chemicals')}</span></div></div>
+    <div class="brand"><img src="logo.png?v=2" alt="Abadare Chemicals"><div><b>Recon Portal</b><span class="small">${esc(S.lk?.settings?.companyName || 'Abadare Chemicals')}</span></div></div>
     ${nav.map(([k, l]) => `<button class="navbtn ${on(k) ? 'on' : ''}" data-a="go" data-h="${k}">${l}</button>`).join('')}
     <div class="foot">${esc(S.me.name)}<br>${ROLE[S.me.role] || S.me.role}<br><button class="lnk small" data-a="go" data-h="pin">Change PIN</button> · <button class="lnk small" data-a="theme">Theme: ${THEME[getTheme()]}</button> · <button class="lnk small" data-a="logout">Sign out</button></div></nav>
    <div class="main"><div class="top noprint"><div class="grow"><span class="eyebrow">Abadare Recon Portal</span></div>${test ? `<span class="badge-test">${esc(String(v.environment).toUpperCase())}</span>` : ''}
@@ -115,7 +115,7 @@ function shell(view, body) {
 
 function loginView() {
   const v = S.version || {};
-  return `<div class="login"><div class="login-card"><div class="login-side"><img src="logo.svg" alt=""><h1>Recon Portal</h1><p>Receipts, cheques, petty cash and bank reconciliation for Abadare Chemicals.</p><p class="small">${esc(v.label || '')}</p></div>
+  return `<div class="login"><div class="login-card"><div class="login-side"><img class="logo-full" src="logo-full.png?v=2" alt="Abadare Chemicals Ltd"><h1>Recon Portal</h1><p>Receipts, cheques, petty cash and bank reconciliation for Abadare Chemicals.</p><p class="small">${esc(v.label || '')}</p></div>
    <div class="login-main"><form class="pinbox" data-f="login"><h2>Sign in</h2>
     <label class="f">Phone number<input type="tel" id="lg-phone" autocomplete="username" placeholder="07xx xxx xxx" required></label>
     <label class="f">PIN<input type="password" id="lg-pin" inputmode="numeric" autocomplete="current-password" required></label>
